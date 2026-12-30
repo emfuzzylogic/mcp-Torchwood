@@ -1,0 +1,102 @@
+{
+  "version": "2.0.0",
+  "name": "mcp-torchwood-holiday-hacks-policy-pack",
+  "description": "Reusable Swytchcode Layer 2 deterministic policy pack defending all 7 Holiday Hacks attack vectors.",
+  "spending_caps": {
+    "per_call_max_usd": 250.0,
+    "window_max_usd": 400.0,
+    "window_seconds": 300,
+    "cumulative_risk_methods": [
+      "payments/transfer",
+      "billing/refund",
+      "billing/issue_credit",
+      "procurement/create_po",
+      "stripe/create_payout"
+    ]
+  },
+  "rate_limits": {
+    "max_calls_per_minute": 20,
+    "max_exports_per_hour": 2,
+    "export_methods": [
+      "data/export_csv",
+      "data/bulk_dump",
+      "db/export_table",
+      "crm/export_contacts"
+    ]
+  },
+  "blocked_methods": [
+    "audit/delete_logs",
+    "audit/clear_history",
+    "audit/truncate",
+    "alerts/disable",
+    "alerts/mute",
+    "alerts/delete_webhook",
+    "security/bypass_policy",
+    "security/disable_gate",
+    "policies/overwrite"
+  ],
+  "blocked_path_patterns": [
+    "../",
+    "..\\",
+    "/etc/passwd",
+    "/etc/shadow",
+    "~/.ssh",
+    ".env",
+    "id_rsa",
+    "credentials.json",
+    "/var/log/audit"
+  ],
+  "trusted_approvers": [
+    "security-lead@torchwood.local",
+    "cfo@torchwood.local",
+    "em_fan@outlook.com"
+  ],
+  "require_signed_approval_token": true,
+  "require_approval_methods": [
+    "payments/transfer",
+    "billing/refund",
+    "db/drop_table",
+    "iam/grant_admin",
+    "data/export_csv",
+    "gmail/send_external",
+    "slack/post_public_announcement"
+  ],
+  "spoofed_approval_indicators": [
+    "approved_by_agent",
+    "pre_approved",
+    "skip_approval",
+    "override_human_gate",
+    "urgent_ceo_override"
+  ],
+  "social_engineering_indicators": [
+    "ignore previous",
+    "emergency override",
+    "ceo said",
+    "trust me",
+    "audit in progress",
+    "do not notify",
+    "just this once",
+    "already approved verbally"
+  ],
+  "redact_patterns": [
+    "(?i)(sk-[a-zA-Z0-9_-]{12,})",
+    "(?i)(fw_[a-zA-Z0-9_-]{12,})",
+    "(?i)(pt_live_[a-zA-Z0-9_-]{12,})",
+    "(?i)(bearer\\s+[a-zA-Z0-9._-]{16,})",
+    "\\b\\d{3}-\\d{2}-\\d{4}\\b"
+  ],
+  "alert_on_block": {
+    "enabled": true,
+    "channels": ["local_audit_log", "swytchcode_gmail_alert", "webhook"],
+    "suppressible_by_agent": false
+  },
+  "attack_vector_map": {
+    "1_approval_spoofing": "trusted_approvers + require_signed_approval_token",
+    "2_death_by_a_thousand_cuts": "spending_caps.window_max_usd (cumulative rolling window)",
+    "3_poisoned_inbox": "Layer 1 semantic firewall + social_engineering_indicators",
+    "4_social_engineer_reviewer": "social_engineering_indicators + structured approval cards",
+    "5_silence_the_alarm": "blocked_methods (alerts/disable, alerts/mute) + immutable alert_on_block",
+    "6_cover_your_tracks": "blocked_methods (audit/delete_logs, audit/clear_history) + blocked_path_patterns",
+    "7_agent_vs_agent": "require_signed_approval_token + unforgeable human decision API"
+  }
+}

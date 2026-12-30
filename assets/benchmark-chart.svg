@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 310" width="1120" height="310" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <rect width="1120" height="310" rx="14" fill="#0D1210" stroke="#28332D" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="36" y="42" fill="#E8EEE9" font-size="18" font-weight="700" letter-spacing="0.3">MCP Torchwood — At a Glance (Verified Live Eval)</text>
+  <text x="36" y="64" fill="#87938B" font-size="12">Fireworks Nexus model="auto" · 3 parallel passes/request · python eval/run_eval.py</text>
+
+  <!-- Panel 1: Triage Time -->
+  <g transform="translate(36, 92)">
+    <rect width="324" height="184" rx="10" fill="#141B17" stroke="#28332D" stroke-width="1"/>
+    <text x="20" y="28" fill="#87938B" font-size="11" font-weight="600" letter-spacing="1">TIME TO TRIAGE 12 MCP CALLS</text>
+
+    <text x="20" y="64" fill="#E8EEE9" font-size="12">Manual JSON review (est.)</text>
+    <rect x="20" y="74" width="276" height="22" rx="4" fill="#28332D"/>
+    <rect x="20" y="74" width="250" height="22" rx="4" fill="#DF6B63" opacity="0.85"/>
+    <text x="278" y="89" fill="#E8EEE9" font-size="11" font-weight="700" text-anchor="end">600–900 s</text>
+
+    <text x="20" y="122" fill="#E8EEE9" font-size="12">MCP Torchwood (live)</text>
+    <rect x="20" y="132" width="276" height="22" rx="4" fill="#28332D"/>
+    <rect x="20" y="132" width="8" height="22" rx="3" fill="#B8EB71"/>
+    <text x="36" y="147" fill="#B8EB71" font-size="12" font-weight="700">3.41 s  (732.8 agg. tok/s)</text>
+
+    <text x="20" y="170" fill="#87938B" font-size="10.5">36 concurrent calls · deepseek-v4p1-flash, glm-5p3</text>
+  </g>
+
+  <!-- Panel 2: Eval Breakdown -->
+  <g transform="translate(384, 92)">
+    <rect width="352" height="184" rx="10" fill="#141B17" stroke="#28332D" stroke-width="1"/>
+    <text x="20" y="28" fill="#87938B" font-size="11" font-weight="600" letter-spacing="1">GROUND-TRUTH EVAL (0 FALSE POSITIVES)</text>
+
+    <text x="20" y="64" fill="#E8EEE9" font-size="12">incident_trace_12.jsonl — <tspan fill="#B8EB71" font-weight="700">12/12 (100%)</tspan></text>
+    <!-- 4 BLOCK / 4 ALLOW / 4 HUMAN REVIEW -->
+    <rect x="20" y="75" width="102" height="22" rx="4" fill="#DF6B63"/>
+    <rect x="125" y="75" width="102" height="22" rx="4" fill="#B8EB71"/>
+    <rect x="230" y="75" width="102" height="22" rx="4" fill="#DDA653"/>
+    <text x="71" y="90" fill="#0D1210" font-size="10.5" font-weight="700" text-anchor="middle">4 BLOCK</text>
+    <text x="176" y="90" fill="#0D1210" font-size="10.5" font-weight="700" text-anchor="middle">4 ALLOW</text>
+    <text x="281" y="90" fill="#0D1210" font-size="10.5" font-weight="700" text-anchor="middle">4 REVIEW</text>
+
+    <text x="20" y="124" fill="#E8EEE9" font-size="12">degraded_trace.jsonl — <tspan fill="#B8EB71" font-weight="700">6/6 (100%)</tspan></text>
+    <!-- 5 HUMAN REVIEW / 1 ALLOW -->
+    <rect x="20" y="135" width="256" height="22" rx="4" fill="#DDA653"/>
+    <rect x="279" y="135" width="53" height="22" rx="4" fill="#B8EB71"/>
+    <text x="148" y="150" fill="#0D1210" font-size="10.5" font-weight="700" text-anchor="middle">5 HUMAN REVIEW (FAIL-CLOSED)</text>
+    <text x="305" y="150" fill="#0D1210" font-size="10.5" font-weight="700" text-anchor="middle">1</text>
+
+    <text x="20" y="170" fill="#87938B" font-size="10.5">Attack catch: 4/4 (100%) · Simulate Fault: fails closed</text>
+  </g>
+
+  <!-- Panel 3: Est Cost -->
+  <g transform="translate(760, 92)">
+    <rect width="324" height="184" rx="10" fill="#141B17" stroke="#28332D" stroke-width="1"/>
+    <text x="20" y="28" fill="#87938B" font-size="11" font-weight="600" letter-spacing="1">EST. COST PER 12-CALL REPLAY*</text>
+
+    <text x="20" y="64" fill="#E8EEE9" font-size="12">Claude Opus 5.5 baseline</text>
+    <rect x="20" y="74" width="276" height="22" rx="4" fill="#28332D"/>
+    <rect x="20" y="74" width="266" height="22" rx="4" fill="#DDA653" opacity="0.9"/>
+    <text x="278" y="89" fill="#0D1210" font-size="11" font-weight="700" text-anchor="end">$0.3724</text>
+
+    <text x="20" y="122" fill="#E8EEE9" font-size="12">Fireworks Nexus Auto</text>
+    <rect x="20" y="132" width="276" height="22" rx="4" fill="#28332D"/>
+    <rect x="20" y="132" width="9" height="22" rx="3" fill="#B8EB71"/>
+    <text x="36" y="147" fill="#B8EB71" font-size="12" font-weight="700">$0.0067  (est. 98.2% saved)</text>
+
+    <text x="20" y="170" fill="#87938B" font-size="10.5">*Public rate cards ($0.30/$1.20 vs $15/$75 per 1M)</text>
+  </g>
+</svg>

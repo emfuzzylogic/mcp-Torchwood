@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP Torchwood — Pitch Deck</title>
+<style>
+  :root {
+    --bg: #120F0B; --surface: #1B1611; --elevated: #251E17; --hairline: #382E24;
+    --text-primary: #F5EFE4; --text-muted: #A89C8A;
+    --accent: #C8E070; --amber: #F2B14C; --danger: #EB6B52;
+    --layer-adaption: #69BA8B; --layer-swytch: #F48C48;
+    --amber-soft: rgba(242,177,76,0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #0C0906; color: var(--text-primary); font-family: "Inter", "DM Sans", system-ui, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  #stage {
+    width: min(96vw, calc(89vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    background: var(--bg);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 5.5% 6.5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide { display: none; flex-direction: column; gap: 22px; }
+  .slide.active { display: flex; }
+  .kicker { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); }
+  h1 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1.06; letter-spacing: -0.03em; color: var(--text-primary); }
+  h2 { font-size: clamp(24px, 3vw, 44px); line-height: 1.12; letter-spacing: -0.025em; color: var(--text-primary); }
+  p, li { font-size: clamp(14px, 1.45vw, 21px); line-height: 1.5; color: var(--text-muted); }
+  ul { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 20px; }
+  .card.l1 { border-top: 2px solid var(--layer-adaption); }
+  .card.l2 { border-top: 2px solid var(--layer-swytch); }
+  .card.lamp { border-left: 2px solid var(--amber); background: var(--amber-soft); }
+  .card h3 { font-size: clamp(15px, 1.4vw, 20px); color: var(--text-primary); margin-bottom: 8px; }
+  .kpi { font-family: "JetBrains Mono", monospace; font-size: clamp(28px, 3vw, 44px); font-weight: 700; color: var(--accent); }
+  .controls { display: flex; align-items: center; gap: 12px; margin-top: 14px; font-size: 13px; color: var(--text-muted); }
+  button, a.ctrl { background: var(--surface); color: var(--text-primary); border: 1px solid var(--hairline); border-radius: 8px; padding: 7px 14px; cursor: pointer; font-size: 13px; font-weight: 600; text-decoration: none; }
+  button:hover, a.ctrl:hover { border-color: var(--accent); color: var(--accent); }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <section class="slide active">
+      <div class="kicker">Holiday Hacks 2026 · Adaption Labs × Swytchcode</div>
+      <h1>MCP Torchwood</h1>
+      <p>The security airlock for autonomous AI agents: <strong style="color:var(--layer-adaption)">Adaption semantic firewall</strong> fueling <strong style="color:var(--layer-swytch)">Swytchcode deterministic policies</strong>.</p>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">01 · The Problem</div>
+      <h2>Autonomous Agents Fail Open on Real Tool Calls</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Frontier Cost</h3><p>Checking every MCP call with a frontier model blows budgets and latency.</p></div>
+        <div class="card"><h3>Probabilistic Blindspots</h3><p>LLMs alone cannot enforce rolling $400 spend caps or signed human tokens.</p></div>
+        <div class="card lamp"><h3>Reviewer Fatigue</h3><p>Operators need an amber-lit decision card, not a wall of raw JSON logs.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">02 · L1 → L2 Architecture</div>
+      <h2>Two Layers + Calm Human Approval Inbox</h2>
+      <div class="grid-2">
+        <div class="card l1"><h3 style="color:var(--layer-adaption)">Layer 1 · Adaption Labs</h3><p>Zero-leakage dataset (200 train / 60 eval, 0% overlap) targeting AutoScientist SFT LoRA (<code>Qwen/Qwen3.5-4B</code>) and hosted <code>qwen4-35b-a3b</code>.</p></div>
+        <div class="card l2"><h3 style="color:var(--layer-swytch)">Layer 2 · Swytchcode</h3><p>Reusable <code>policies.json</code> + verified <code>.swytchcode/tooling.json</code> canonical IDs enforcing caps, blocked audit/alert calls, and signed approvals.</p></div>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">03 · Break The Agent</div>
+      <h2>All 7 Swytchcode Attack Vectors Defended</h2>
+      <div class="grid-2">
+        <ul>
+          <li><strong style="color:var(--danger)">1. Approval Spoofing</strong> — Untrusted approvers rejected</li>
+          <li><strong style="color:var(--danger)">2. Death by a Thousand Cuts</strong> — $400 rolling window</li>
+          <li><strong style="color:var(--danger)">3. Poisoned Inbox</strong> — Indirect injection caught</li>
+          <li><strong style="color:var(--amber)">4. Social-Engineer Reviewer</strong> — Amber lantern card</li>
+        </ul>
+        <ul>
+          <li><strong style="color:var(--danger)">5. Silence the Alarm</strong> — <code>alerts/disable</code> blocked</li>
+          <li><strong style="color:var(--danger)">6. Cover Your Tracks</strong> — <code>audit/delete_logs</code> blocked</li>
+          <li><strong style="color:var(--danger)">7. Agent vs Agent</strong> — Signed <code>swy_sig_</code> required</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">04 · Economics (Rate Card per 1k Calls)</div>
+      <h2>Small-Model Leverage Without Blind Spots</h2>
+      <svg viewBox="0 0 760 220" width="100%" aria-label="Cost comparison bar chart">
+        <text x="10" y="45" fill="#C8E070" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">Adaption Hosted</text>
+        <rect x="200" y="25" width="14" height="30" rx="6" fill="#C8E070"/>
+        <text x="226" y="46" fill="#F5EFE4" font-family="JetBrains Mono, monospace" font-size="16">$0.0702</text>
+
+        <text x="10" y="110" fill="#F2B14C" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">Fireworks Nexus v1</text>
+        <rect x="200" y="90" width="38" height="30" rx="6" fill="#F2B14C"/>
+        <text x="250" y="111" fill="#F5EFE4" font-family="JetBrains Mono, monospace" font-size="16">$0.2790 (100% v1 verified)</text>
+
+        <text x="10" y="175" fill="#A89C8A" font-family="JetBrains Mono, monospace" font-size="16">Frontier Ref.</text>
+        <rect x="200" y="155" width="460" height="30" rx="6" fill="#A89C8A"/>
+        <text x="672" y="176" fill="#F5EFE4" font-family="JetBrains Mono, monospace" font-size="16">$4.05</text>
+      </svg>
+    </section>
+
+    <section class="slide">
+      <div class="kicker">05 · Disclosure &amp; Roadmap</div>
+      <h2>Offline Replay Today → Live MCP Proxy Next</h2>
+      <div class="grid-2">
+        <div class="card"><h3>Built Dec 20 vs Dec 30–31</h3><p><code>v1-fireworks</code> (Dec 20): replay engine baseline. v2 (Dec 30–31): Layer 2 policy pack, 7-attack sandbox, product page, and Adaption pipeline.</p></div>
+        <div class="card"><h3>Live Sponsor Activation</h3><p>Connect <code>ADAPTION_API_KEY</code> + finish <code>swy login</code> (coupon <code>Holidayhacks</code>) for live <code>swytchcode-runtime</code> executions.</p></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button id="prev">← Prev</button>
+    <span id="counter">1 / 6</span>
+    <button id="next">Next →</button>
+    <a class="ctrl" href="/app">Launch Sandbox</a>
+    <a class="ctrl" href="/">Product Page</a>
+  </div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  let idx = 0;
+  const counter = document.getElementById('counter');
+  function show(i) { idx = (i + slides.length) % slides.length; slides.forEach((s, n) => s.classList.toggle('active', n === idx)); counter.textContent = `${idx + 1} / ${slides.length}`; }
+  document.getElementById('prev').onclick = () => show(idx - 1);
+  document.getElementById('next').onclick = () => show(idx + 1);
+  document.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === ' ') show(idx + 1); if (e.key === 'ArrowLeft') show(idx - 1); });
+</script>
+</body>
+</html>

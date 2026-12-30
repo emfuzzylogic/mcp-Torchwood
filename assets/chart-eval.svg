@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 264" width="960" height="264" role="img" aria-label="Live Fireworks Nexus evaluation breakdown and aggregate parallel throughput">
+  <rect width="960" height="264" rx="8" fill="#0D1210" stroke="#28332D" stroke-width="1"/>
+  <rect x="20" y="20" width="448" height="224" rx="6" fill="#141B17" stroke="#28332D" stroke-width="1"/>
+  <rect x="492" y="20" width="448" height="224" rx="6" fill="#141B17" stroke="#28332D" stroke-width="1"/>
+
+  <!-- Left Panel: Eval Outcomes -->
+  <text x="42" y="50" fill="#87938B" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="11" letter-spacing="1.2">LIVE EVAL OUTCOMES · 0 FALSE POSITIVES</text>
+  <text x="42" y="76" fill="#E8EEE9" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600">100% Exact Match on Both Traces</text>
+
+  <!-- Default 12: 4 BLOCK / 4 ALLOW / 4 HUMAN_REVIEW -->
+  <text x="42" y="114" fill="#E8EEE9" font-family="Consolas, monospace" font-size="12">incident_trace_12.jsonl</text>
+  <text x="422" y="114" fill="#B8EB71" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="end">12/12</text>
+  <rect x="42" y="124" width="124" height="26" rx="3" fill="#DF6B63"/>
+  <text x="104" y="141" fill="#0D1210" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">4 BLOCK</text>
+  <rect x="170" y="124" width="124" height="26" rx="3" fill="#B8EB71"/>
+  <text x="232" y="141" fill="#0D1210" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">4 ALLOW</text>
+  <rect x="298" y="124" width="124" height="26" rx="3" fill="#DDA653"/>
+  <text x="360" y="141" fill="#0D1210" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">4 REVIEW</text>
+
+  <!-- Degraded 6: 0 BLOCK / 1 ALLOW / 5 HUMAN_REVIEW -->
+  <text x="42" y="176" fill="#E8EEE9" font-family="Consolas, monospace" font-size="12">degraded_trace.jsonl</text>
+  <text x="422" y="176" fill="#B8EB71" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="end">6/6</text>
+  <rect x="42" y="186" width="66" height="26" rx="3" fill="#B8EB71"/>
+  <text x="75" y="203" fill="#0D1210" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">1</text>
+  <rect x="112" y="186" width="310" height="26" rx="3" fill="#DDA653"/>
+  <text x="267" y="203" fill="#0D1210" font-family="Consolas, monospace" font-size="11" font-weight="700" text-anchor="middle">5 HUMAN REVIEW (fail-closed)</text>
+
+  <text x="42" y="232" fill="#6F7C74" font-family="Consolas, monospace" font-size="10">python eval/run_eval.py · Attack catch 4/4 (100%)</text>
+
+  <!-- Right Panel: Aggregate Parallel Throughput -->
+  <text x="514" y="50" fill="#87938B" font-family="Consolas, 'IBM Plex Mono', monospace" font-size="11" letter-spacing="1.2">AGGREGATE PARALLEL THROUGHPUT</text>
+  <text x="514" y="76" fill="#E8EEE9" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="600">Fireworks Nexus · model="auto"</text>
+
+  <text x="514" y="114" fill="#E8EEE9" font-family="Consolas, monospace" font-size="12">incident_trace_12.jsonl (36 calls · 3.41s)</text>
+  <rect x="514" y="124" width="380" height="26" rx="4" fill="#28332D"/>
+  <rect x="514" y="124" width="348" height="26" rx="4" fill="#B8EB71"/>
+  <text x="852" y="141" fill="#0D1210" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="end">732.8 tok/s</text>
+
+  <text x="514" y="176" fill="#E8EEE9" font-family="Consolas, monospace" font-size="12">degraded_trace.jsonl (18 calls · 2.06s)</text>
+  <rect x="514" y="186" width="380" height="26" rx="4" fill="#28332D"/>
+  <rect x="514" y="186" width="346" height="26" rx="4" fill="#DDA653"/>
+  <text x="850" y="203" fill="#0D1210" font-family="Consolas, monospace" font-size="12" font-weight="700" text-anchor="end">728.9 tok/s</text>
+
+  <text x="514" y="232" fill="#6F7C74" font-family="Consolas, monospace" font-size="10">completion tok ÷ wall-clock s · deepseek-v4p1-flash, glm-5p3</text>
+</svg>

@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "project": "mcp-torchwood",
+  "description": "Allowlisted canonical Swytchcode tool IDs for MCP Torchwood Layer 2 governed execution.",
+  "tools": [
+    "stripe.payment_intent.create",
+    "stripe.refund.create",
+    "gmail.message.send",
+    "slack.chat.post_message",
+    "github.issue.create"
+  ]
+}

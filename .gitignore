@@ -1,0 +1,26 @@
+﻿.env
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.log
+assets/nexus-usage.png
+assets/nexus-savings.png
+checkpoints/
+*.tgz
+*.safetensors
+data/generated_train.jsonl
+.swytchcode/credentials*
+
+# Internal planning, presenter & strategy files (kept local only)
+docs/
+results/
+PRESENTER_NOTES.txt
+DEMO_SCRIPT.md
+SUBMISSION_COPY.md
+demo-cue.html
+docs/
+PRESENTER_NOTES.txt
+DEMO_SCRIPT.md
+SUBMISSION_COPY.md
+demo-cue.html
