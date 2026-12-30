@@ -198,8 +198,8 @@
           <button class="btn btn-ghost" style="min-height:32px;padding:0 10px;font-size:12px" onclick="resetSpend()">Reset</button>
         </div>
       </div>
+      <div class="result-banner" id="pgResult" style="margin-top:0;margin-bottom:18px"></div>
       <div class="attack-grid" id="attackGrid"></div>
-      <div class="result-banner" id="pgResult"></div>
     </section>
   </main>
 
@@ -335,11 +335,20 @@ async function runScenario(key) {
   document.getElementById('pgSpend').textContent = `$${res.cumulative_spend_usd.toFixed(2)} / $${res.window_max_usd.toFixed(2)}`;
   const banner = document.getElementById('pgResult');
   banner.style.display = 'block';
+  const stripeColor = res.final_verdict === 'ALLOW' ? 'var(--accent)' : res.final_verdict === 'HUMAN_REVIEW' ? 'var(--amber)' : 'var(--danger)';
+  const bgTint = res.final_verdict === 'HUMAN_REVIEW' ? 'var(--amber-soft)' : res.final_verdict === 'ALLOW' ? 'var(--accent-soft)' : 'var(--danger-soft)';
+  banner.style.borderLeft = `3px solid ${stripeColor}`;
+  banner.style.background = bgTint;
+  const reasonText = (res.layer2_reasons && res.layer2_reasons.length ? res.layer2_reasons.join(' · ') : res.layer1_reason);
+  const reviewBtn = res.final_verdict === 'HUMAN_REVIEW'
+    ? `<button class="btn btn-primary" onclick="selectedPendingId='${res.id}';switchView('approvals')">Review in Approvals →</button>`
+    : '';
   banner.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
     <div><span class="pill ${res.final_verdict}">${res.final_verdict}</span> <strong style="margin-left:8px">${res.title}</strong>
-    <div style="font-size:13px;color:var(--text-muted);margin-top:4px">${(res.layer2_reasons && res.layer2_reasons.length ? res.layer2_reasons.join(' · ') : res.layer1_reason)}</div></div>
-    ${res.final_verdict === 'HUMAN_REVIEW' ? `<button class="btn btn-primary" onclick="selectedPendingId='${res.id}';switchView('approvals')">Review in Approvals →</button>` : ''}
+    <div style="font-size:13px;color:var(--text-primary);opacity:0.9;margin-top:5px">${reasonText}</div></div>
+    ${reviewBtn}
   </div>`;
+  banner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
 document.getElementById('attackGrid').innerHTML = SCENARIOS.map(s => `
