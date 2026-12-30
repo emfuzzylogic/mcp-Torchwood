@@ -79,20 +79,20 @@ class DecisionRequest(BaseModel):
 @app.get("/")
 async def product_page():
     if PRODUCT_FILE.exists():
-        return FileResponse(PRODUCT_FILE)
-    return FileResponse(APP_FILE)
+        return FileResponse(PRODUCT_FILE, headers={"Cache-Control": "no-store"})
+    return FileResponse(APP_FILE, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/app")
 async def sandbox_app():
-    return FileResponse(APP_FILE)
+    return FileResponse(APP_FILE, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/deck")
 async def deck():
     if not DECK_FILE.exists():
         raise HTTPException(status_code=404, detail="deck.html not found")
-    return FileResponse(DECK_FILE)
+    return FileResponse(DECK_FILE, headers={"Cache-Control": "no-store"})
 
 
 @app.get("/api/health")
