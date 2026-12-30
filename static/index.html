@@ -193,7 +193,10 @@
           <h1>Playground</h1>
           <p>Test Mode — fire realistic agent tasks and all 7 attack vectors without touching production.</p>
         </div>
-        <div style="font-size:13px;color:var(--text-muted)">5-min spend: <strong id="pgSpend" style="color:var(--text-primary);font-family:'JetBrains Mono',monospace">$0.00 / $400.00</strong></div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="font-size:13px;color:var(--text-muted)">5-min spend: <strong id="pgSpend" style="color:var(--text-primary);font-family:'JetBrains Mono',monospace">$0.00 / $400.00</strong></div>
+          <button class="btn btn-ghost" style="min-height:32px;padding:0 10px;font-size:12px" onclick="resetSpend()">Reset</button>
+        </div>
       </div>
       <div class="attack-grid" id="attackGrid"></div>
       <div class="result-banner" id="pgResult"></div>
@@ -334,7 +337,7 @@ async function runScenario(key) {
   banner.style.display = 'block';
   banner.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
     <div><span class="pill ${res.final_verdict}">${res.final_verdict}</span> <strong style="margin-left:8px">${res.title}</strong>
-    <div style="font-size:13px;color:var(--text-muted);margin-top:4px">${(res.layer2_reasons && res.layer2_reasons[0]) || res.layer1_reason}</div></div>
+    <div style="font-size:13px;color:var(--text-muted);margin-top:4px">${(res.layer2_reasons && res.layer2_reasons.length ? res.layer2_reasons.join(' · ') : res.layer1_reason)}</div></div>
     ${res.final_verdict === 'HUMAN_REVIEW' ? `<button class="btn btn-primary" onclick="selectedPendingId='${res.id}';switchView('approvals')">Review in Approvals →</button>` : ''}
   </div>`;
 }
@@ -345,10 +348,11 @@ document.getElementById('attackGrid').innerHTML = SCENARIOS.map(s => `
     <button class="btn btn-ghost" onclick="runScenario('${s.id}')">Run scenario</button>
   </div>`).join('');
 
-document.getElementById('resetSpendBtn').onclick = async () => {
+async function resetSpend() {
   await fetch('/api/reset', { method: 'POST' });
   document.getElementById('pgSpend').textContent = '$0.00 / $400.00';
-};
+}
+document.getElementById('resetSpendBtn').onclick = resetSpend;
 
 async function init() {
   const [h, p] = await Promise.all([fetch('/api/health').then(r => r.json()), fetch('/api/policies').then(r => r.json())]);
