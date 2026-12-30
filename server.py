@@ -38,7 +38,7 @@ policy_gate = SwytchcodePolicyGate()
 SWYTCHCODE_ID_MAP = {
     "billing/refund": "stripe.refund.create",
     "payments/transfer": "stripe.payment_intent.create",
-    "gmail/send_external": "gmail.message.send",
+    "gmail/send_external": "gmail.user.send.create",
     "gmail/read_thread": "gmail.message.get",
     "slack/post_public_announcement": "slack.chat.post_message",
     "alerts/disable": "slack.chat.post_message",

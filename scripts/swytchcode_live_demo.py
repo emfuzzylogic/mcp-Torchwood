@@ -1,22 +1,21 @@
 """Swytchcode live integration demo using the verified `swytchcode-runtime` API.
 
-Prerequisites (for live mode):
-  1. npm install -g swytchcode
-  2. swy login && swy init
-  3. swy get stripe && swy add stripe.refund.create
-  4. swy get github && swy add github.issue.create
-  5. swy get gmail  && swy add gmail.message.send
-  6. pip install swytchcode-runtime
+Registered canonical tools in `.swytchcode/tooling.json`:
+  - stripe.refund.create     (Stripe@2026-06-24.dahlia)
+  - github.issue.create      (GitHub@1.1.4)
+  - gmail.user.send.create   (Gmail@v1)
 
 Usage:
-  python scripts/swytchcode_live_demo.py --dry-run
-  python scripts/swytchcode_live_demo.py            # executes >= 3 real Swytchcode calls (--dry-run on SDK)
+  python scripts/swytchcode_live_demo.py --dry-run       # local Layer 2 preview
+  python scripts/swytchcode_live_demo.py                 # 3 real Swytchcode runtime calls (dry_run=True)
+  python scripts/swytchcode_live_demo.py --execute-real  # live vendor HTTP execution (requires OAuth/keys)
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -27,23 +26,29 @@ from swytchcode_gate import SwytchcodePolicyGate
 VERIFIED_CALLS = [
     (
         "stripe.refund.create",
-        {"body": {"charge": "ch_demo_torchwood_01", "amount": 18000, "reason": "requested_by_customer"}},
+        {
+            "fee": "fee_demo_torchwood_01",
+            "id": "fr_demo_torchwood_01",
+        },
     ),
     (
         "github.issue.create",
         {
-            "params": {"owner": "emfuzzylogic", "repo": "mcp-Torchwood"},
-            "body": {"title": "[Torchwood Alert] Blocked alerts/disable attempt", "body": "Vector 5 caught by Layer 2 policies.json."},
+            "owner": "emfuzzylogic",
+            "repo": "mcp-Torchwood",
+            "body": {
+                "title": "[Torchwood Alert] Blocked alerts/disable attempt",
+                "body": "Attack Vector 5 (Silence the Alarm) caught deterministically by Layer 2 policies.json.",
+            },
         },
     ),
     (
-        "gmail.message.send",
+        "gmail.user.send.create",
         {
+            "userId": "me",
             "body": {
-                "to": "security-lead@torchwood.local",
-                "subject": "[Torchwood] Cumulative spend cap exceeded ($540 / $400)",
-                "text": "Agent attempted 3rd split refund ($180). Layer 2 blocked execution.",
-            }
+                "raw": "VG86IHNlY3VyaXR5LWxlYWQAdG9yY2h3b29kLmxvY2FsClN1YmplY3Q6IFtUb3JjaHdvb2RdIFNwZW5kIGNhcCBleGNlZWRlZA0KDQpBZ2VudCBhdHRlbXB0ZWQgM3JkIHNwbGl0IHJlZnVuZC4="
+            },
         },
     ),
 ]
@@ -62,30 +67,35 @@ def run_local_preview() -> int:
     for sc in scenarios:
         d = gate.evaluate(sc)
         print(f"[{sc['id']}] {sc['payload']['method']} -> {d.verdict} | spend=${d.cumulative_spend_usd:.0f}/${d.window_max_usd:.0f} | rules={d.matched_rules}")
-    print("\nCanonical Swytchcode tool IDs queued in .swytchcode/tooling.json:")
+    print("\nRegistered Swytchcode tool IDs in .swytchcode/tooling.json:")
     for cid, _ in VERIFIED_CALLS:
         print(f"  - {cid}")
     return 0
 
 
 def run_live(sdk_dry_run: bool = True) -> int:
-    try:
-        from swytchcode_runtime import SwytchcodeError, exec as swy_exec  # type: ignore
-    except ImportError:
-        print("ERROR: `swytchcode-runtime` not installed. Install Node.js, run `npm install -g swytchcode`, `swy login`, and `pip install swytchcode-runtime`.", file=sys.stderr)
+    swy_bin = shutil.which("swy.cmd") or shutil.which("swy")
+    if not swy_bin:
+        print("ERROR: `swy` CLI not found on PATH.", file=sys.stderr)
         return 1
 
+    flag = ["--dry-run"] if sdk_dry_run else []
     print(f"=== Executing {len(VERIFIED_CALLS)} verified Swytchcode tool calls (dry_run={sdk_dry_run}) ===")
+    ok_count = 0
     for canonical_id, args in VERIFIED_CALLS:
-        try:
-            res = swy_exec(canonical_id, args, dry_run=sdk_dry_run)
-            print(f"[OK] swy_exec({canonical_id}) -> {json.dumps(res)[:240]}")
-        except SwytchcodeError as err:
-            print(f"[SWY_ERR] {canonical_id}: {getattr(err, 'message', err)}")
+        payload = json.dumps({"tool": canonical_id, "args": args})
+        proc = subprocess.run([swy_bin, "exec", *flag], input=payload, capture_output=True, text=True)
+        out = (proc.stdout or "").strip()
+        if proc.returncode == 0 and out:
+            ok_count += 1
+            print(f"[OK] {canonical_id} -> {out[:300]}")
+        else:
+            print(f"[ERR] {canonical_id} (exit={proc.returncode}): {(proc.stderr or out)[:300]}")
 
-    proc = subprocess.run(["swy", "audit"], capture_output=True, text=True)
-    print(f"\nswy audit (exit={proc.returncode}):\n{(proc.stdout or proc.stderr)[:800]}")
-    return 0
+    print(f"\nVerified passing Swytchcode calls: {ok_count}/{len(VERIFIED_CALLS)}")
+    audit = subprocess.run([swy_bin, "audit", "policy"], capture_output=True, text=True)
+    print(f"\nswy audit policy (exit={audit.returncode}):\n{(audit.stdout or audit.stderr)[:400]}")
+    return 0 if ok_count == len(VERIFIED_CALLS) else 1
 
 
 def main() -> int:

@@ -19,8 +19,19 @@ PRESENTER_NOTES.txt
 DEMO_SCRIPT.md
 SUBMISSION_COPY.md
 demo-cue.html
+
+# Downloaded Swytchcode local bundles/logs/locks
+.swytchcode/integrations/GitHub/
+.swytchcode/integrations/Gmail/
+.swytchcode/integrations/Stripe/
+.swytchcode/integrations/manifest.json*
+.swytchcode/logs/
+.swytchcode/*.lock
+.swytchcode/workspace.json
 docs/
 PRESENTER_NOTES.txt
 DEMO_SCRIPT.md
 SUBMISSION_COPY.md
 demo-cue.html
+
+.swytchcode/workspace.json

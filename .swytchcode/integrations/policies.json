@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": 1,
   "name": "mcp-torchwood-holiday-hacks-policy-pack",
   "description": "Reusable Swytchcode Layer 2 deterministic policy pack defending all 7 Holiday Hacks attack vectors.",
   "spending_caps": {
