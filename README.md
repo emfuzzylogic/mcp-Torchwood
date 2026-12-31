@@ -2,6 +2,22 @@
 
 > **The security airlock for autonomous AI agents.** An open-source, two-layer runtime that pairs an **Adaption Labs** small-model semantic firewall (Layer 1) with **Swytchcode** deterministic policy enforcement (Layer 2) and a calm human approval inbox.
 
+![MCP Torchwood Product Page](assets/v2-product-hero.png)
+
+---
+
+## Product Tour (4-View Workspace)
+
+| **Approvals Inbox** — Calm human sign-off (`swy_sig_`) | **Playground** — Break the agent (`$400` rolling cap) |
+| :---: | :---: |
+| ![Approvals Inbox](assets/v2-approvals-inbox.png) | ![Playground Rolling Spend Block](assets/v2-playground-block.png) |
+| **Policies** — Human-readable `policies.json` guardrails | **Activity** — Filterable `L1 → L2` audit trail |
+| ![Policies View](assets/v2-policies.png) | ![Activity Log](assets/v2-activity.png) |
+
+---
+
+## Architecture
+
 ![MCP Torchwood Architecture](assets/architecture.svg)
 
 ---
